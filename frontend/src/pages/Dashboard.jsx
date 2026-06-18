@@ -88,7 +88,8 @@ export default function Dashboard() {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const response = await fetch('http://localhost:3000/chat/history', {
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${baseUrl}/chat/history`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -113,7 +114,8 @@ export default function Dashboard() {
     e.stopPropagation();
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:3000/chat/history/${id}`, {
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${baseUrl}/chat/history/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -137,7 +139,8 @@ export default function Dashboard() {
     
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:3000/chat/history/${id}`, {
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${baseUrl}/chat/history/${id}`, {
         method: 'PUT',
         headers: { 
             'Content-Type': 'application/json',
@@ -174,7 +177,7 @@ export default function Dashboard() {
         return;
       }
       
-      const baseUrl = 'http://localhost:3000';
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
       const response = await fetch(`${baseUrl}/use-graph`, {
         method: 'POST',
         headers: {
