@@ -16,7 +16,7 @@ export default function Auth() {
     setLoading(true);
 
     const endpoint = isLogin ? '/auth/login' : '/auth/register';
-    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000'; // Match backend port
+    const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
     
     try {
       const response = await fetch(`${baseUrl}${endpoint}`, {

@@ -14,7 +14,7 @@ export default function Login() {
     setLoading(true);
     setError('');
 
-    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+    const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 
     try {
       const response = await fetch(`${baseUrl}/auth/login`, {
