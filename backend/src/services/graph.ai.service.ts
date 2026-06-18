@@ -36,15 +36,17 @@ const modelsMap: Record<string, any> = {
     cohere: cohereModel
 };
 
-const solutionNode: GraphNode<typeof State> = async (state) => {
+const solutionNode = async (state: any) => {
     console.log("state: ", state.messages[0]);
     
     const m1 = modelsMap[state.model_1_name] || mistralmodel;
     const m2 = modelsMap[state.model_2_name] || cohereModel;
 
+    const userMessage = state.messages[0]?.content || state.messages[0]?.text || "";
+
     const [output1, output2] = await Promise.all([
-        m1.invoke(state.messages[0].text),
-        m2.invoke(state.messages[0].text),
+        m1.invoke(userMessage),
+        m2.invoke(userMessage),
     ])
     return {
         solution_1: output1.content,
@@ -52,7 +54,7 @@ const solutionNode: GraphNode<typeof State> = async (state) => {
     };
 }
 
-const judgenode: GraphNode<typeof State> = async (state: typeof State) => {
+const judgenode = async (state: any) => {
     const { solution_1, solution_2, model_1_name, model_2_name } = state;
     
     const schema = z.object({
@@ -62,9 +64,11 @@ const judgenode: GraphNode<typeof State> = async (state: typeof State) => {
         reasoning: z.string().describe("reasoning of the winner")
     });
 
+    const userMessage = state.messages[0]?.content || state.messages[0]?.text || "";
+
     const promptMessage = new HumanMessage(`
         Here are two solutions for the user's query. Please rate them and determine the winner.
-        User Query: "${state.messages[0].text}"
+        User Query: "${userMessage}"
         Solution 1 (${model_1_name}): ${solution_1}
         Solution 2 (${model_2_name}): ${solution_2}
     `);
